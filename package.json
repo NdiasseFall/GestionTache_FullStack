@@ -1,0 +1,19 @@
+{
+    "name": "task-management-system",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "dev:backend": "cd backend && php artisan serve",
+        "dev:frontend": "cd frontend && ng serve",
+        "start": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "devDependencies": {
+        "concurrently": "^9.2.1"
+    }
+}
