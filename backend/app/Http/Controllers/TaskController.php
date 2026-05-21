@@ -10,15 +10,20 @@ use Illuminate\Support\Facades\Auth;
 class TaskController extends Controller
 {
     // ── GET /api/tasks ────────────────────────────────────
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
-        // Retourne uniquement les tâches de l'utilisateur connecté
-        $tasks = Task::with('user')
+        $limit = (int) $request->query('limit', 10);
+        $limit = max(1, min($limit, 50));
+
+        $tasks = Task::select('id', 'title', 'description', 'status', 'deadline', 'created_at')
             ->where('user_id', Auth::id())
-            ->latest()
-            ->get();
-        return response()->json($tasks);
+            ->orderBy('created_at', 'desc')
+            ->simplePaginate($limit);
+
+        return response()->json($tasks)
+            ->header('Cache-Control', 'no-cache, no-store, must-revalidate');
     }
+
     // ── POST /api/tasks ───────────────────────────────────
     public function store(Request $request): JsonResponse
     {
@@ -38,7 +43,8 @@ class TaskController extends Controller
     public function show(Task $task): JsonResponse
     {
         $this->authorizeTask($task);
-        return response()->json($task->load('user'));
+        return response()->json($task->load('user'))
+            ->header('Cache-Control', 'no-cache, no-store, must-revalidate');
     }
 
     // ── PUT /api/tasks/{task} ─────────────────────────────

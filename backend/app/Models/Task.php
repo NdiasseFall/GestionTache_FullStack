@@ -14,10 +14,11 @@ class Task extends Model
         'deadline',
         'user_id',
     ];
-    // Typage des champs (optionnel mais recommandé)
     protected $casts = [
         'deadline' => 'date',
     ];
+    
+    public $timestamps = true;
     // Relation : une tâche appartient à un utilisateur
     public function user(): BelongsTo
     {
